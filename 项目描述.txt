@@ -1,0 +1,23 @@
+DataForge — 多Agent自动化数据管道构建与质量治理系统
+
+一、项目概述
+DataForge 是一个基于多Agent协作的自动化数据管道构建系统，通过5个角色分工明确的AI Agent，实现数据源分析→ETL管道设计→转换代码生成→质量检查→监控部署的完整自动化闭环。系统解决的核心痛点是：传统ETL开发依赖手工编码，效率低、质量难以保证、Schema变更管理混乱、数据质量问题排查困难。
+
+二、5个Agent分工
+1. Profiler Agent（分析员）：分析数据源结构，检测Schema，识别空值、重复、类型不匹配等质量问题
+2. Architect Agent（架构师）：基于分析报告设计ETL管道DAG，选择转换策略，处理Schema演进兼容性
+3. Engineer Agent（工程师）：根据方案生成Python/SQL转换代码，实现数据验证规则
+4. Quality Agent（质量员）：运行完整性、准确性、一致性、时效性四大质量维度检查
+5. Monitor Agent（监控员）：创建监控规则、异常检测配置、告警阈值
+
+三、技术架构
+- 通信协议：Agent间通过结构化JSON进行通信，形成可追溯、可审计的推理链路
+- LLM接口：Mimo API（兼容OpenAI SDK），支持长链推理
+- CLI工具：Click + Rich 实现终端可视化
+- 数据处理：pandas + pyarrow
+
+四、应用场景
+适用于数据团队面临的数据管道构建效率低、质量治理困难、监控告警缺失等场景。单次完整流水线运行（5表规模数据集）消耗约300-800万Token。
+
+五、项目地址
+GitHub: https://github.com/dongjieliang8-blip/dataforge
